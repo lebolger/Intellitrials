@@ -149,7 +149,7 @@ def main() -> None:
 
     handler = partial(TrialHandler, directory=str(ROOT))
     server = ThreadingHTTPServer(("127.0.0.1", 8000), handler)
-    print("Serving ctg.html and the trials database at http://127.0.0.1:8000")
+    print("Serving dashboards/ctg.html and the trials database at http://127.0.0.1:8000")
     server.serve_forever()
 
 
