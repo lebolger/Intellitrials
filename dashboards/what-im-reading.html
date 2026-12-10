@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Searchable bibliography on clinical research, medicines, biotech, and health policy.">
+  <meta name="description" content="Searchable reading list on clinical research, medicines, biotech, and health policy.">
   <title>What I'm Reading | Intellitrials</title>
   <style>
     :root {
       color-scheme: light;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: Aptos, "Segoe UI", ui-sans-serif, system-ui, sans-serif;
       color: #172b2a;
-      background: #f3f6f4;
+      background: #eff8ff;
       font-synthesis: none;
       text-rendering: optimizeLegibility;
       --ink: #172b2a;
       --muted: #647572;
       --line: #dce5e1;
-      --accent: #176b58;
-      --soft-accent: #e5f2ec;
+      --accent: #49afff;
+      --soft-accent: #a6e2ff;
     }
 
     * { box-sizing: border-box; }
@@ -25,8 +25,8 @@
     body {
       margin: 0;
       background:
-        radial-gradient(ellipse at 10% 0%, rgba(201, 230, 216, .55), transparent 34rem),
-        #f3f6f4;
+        radial-gradient(ellipse at 10% 0%, rgba(166, 226, 255, .5), transparent 34rem),
+        linear-gradient(135deg, #f8fcff, #eaf6ff);
     }
 
     .page {
@@ -100,12 +100,24 @@
       white-space: nowrap;
     }
 
+    .filter-panel {
+      padding: 0 18px 18px;
+    }
+
+    .filter-panel summary {
+      width: fit-content;
+      margin-bottom: 12px;
+      color: var(--accent);
+      font-size: .86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .filters {
       display: grid;
       grid-template-columns: minmax(220px, 2fr) repeat(5, minmax(115px, 1fr)) auto;
       gap: 11px;
       align-items: end;
-      padding: 0 18px 18px;
     }
 
     .filter-field {
@@ -136,7 +148,7 @@
 
     .filter-field input:focus,
     .filter-field select:focus {
-      outline: 2px solid rgba(23, 107, 88, .25);
+      outline: 2px solid rgba(73, 175, 255, .25);
       border-color: var(--accent);
     }
 
@@ -153,7 +165,7 @@
       cursor: pointer;
     }
 
-    .clear-filters:hover { border-color: #b6d2c5; }
+    .clear-filters:hover { border-color: #9ccfff; }
 
     .items {
       display: grid;
@@ -174,8 +186,7 @@
 
     .item-top {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
+      align-items: flex-start;
       gap: 12px;
       margin-bottom: 12px;
     }
@@ -184,16 +195,10 @@
       padding: 5px 9px;
       border-radius: 999px;
       background: var(--soft-accent);
-      color: #245c4e;
+      color: #3d70a9;
       font-size: .69rem;
       font-weight: 700;
       letter-spacing: .035em;
-    }
-
-    .saved-date {
-      color: var(--muted);
-      font-size: .73rem;
-      white-space: nowrap;
     }
 
     .item h3 {
@@ -261,7 +266,8 @@
     .embed .section-heading { align-items: center; padding: 16px 18px 12px; }
     .embed .section-heading h2 { font-size: 1rem; }
     .embed .section-heading p { font-size: .78rem; }
-    .embed .filters { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0 12px 12px; }
+    .embed .filter-panel { padding: 0 12px 12px; }
+    .embed .filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .embed .items { grid-template-columns: 1fr; gap: 9px; padding: 0 10px 10px; }
     .embed .item { padding: 15px; }
     .embed .item-top { margin-bottom: 8px; }
@@ -270,22 +276,23 @@
 
     @media (max-width: 720px) {
       .page { padding: 32px 16px 24px; }
-      .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 12px 12px; }
+      .filter-panel { padding: 0 12px 12px; }
+      .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .items { grid-template-columns: 1fr; padding: 0 12px 12px; }
       .section-heading { align-items: flex-start; padding: 20px 18px 15px; }
       .item-count { white-space: normal; text-align: right; }
     }
 
     @media (max-width: 420px) {
-      .filters,
       .embed .filters { grid-template-columns: 1fr; }
+      .filters { grid-template-columns: 1fr; }
       .section-heading { gap: 10px; }
       .item-count { font-size: .72rem; }
     }
 
     @media (prefers-reduced-motion: no-preference) {
       .item { transition: border-color .16s ease, transform .16s ease; }
-      .item:hover { transform: translateY(-2px); border-color: #b6d2c5; }
+      .item:hover { transform: translateY(-2px); border-color: #9ccfff; }
     }
   </style>
 </head>
@@ -294,56 +301,59 @@
     <header class="hero">
       <p class="eyebrow">Intellitrials · reading list</p>
       <h1>What I'm Reading</h1>
-      <p class="intro">A searchable bibliography on clinical research, medicines, biotech, and health policy.</p>
+      <p class="intro">A searchable reading list on clinical research, medicines, biotech, and health policy.</p>
     </header>
 
     <main>
       <section class="reading" aria-labelledby="list-title">
         <div class="section-heading">
           <div>
-            <h2 id="list-title">Browse bibliography</h2>
+            <h2 id="list-title">Browse reading list</h2>
             <p id="list-description">Filter by date, source, and type, or search titles and authors.</p>
           </div>
           <span class="item-count" id="item-count"></span>
         </div>
-        <div class="filters" role="search" aria-label="Filter bibliography">
-          <div class="filter-field">
-            <label for="search-filter">Search</label>
-            <input id="search-filter" type="search" placeholder="Title, author, source">
+        <details class="filter-panel" open>
+          <summary>Filters</summary>
+          <div class="filters" role="search" aria-label="Filter reading list">
+            <div class="filter-field">
+              <label for="search-filter">Search</label>
+              <input id="search-filter" type="search" placeholder="Title, author, source">
+            </div>
+            <div class="filter-field">
+              <label for="date-basis">Date field</label>
+              <select id="date-basis">
+                <option value="published">Publication date</option>
+                <option value="added">Date added</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="year-filter">Year</label>
+              <select id="year-filter"><option value="">All years</option></select>
+            </div>
+            <div class="filter-field">
+              <label for="source-filter">Source</label>
+              <select id="source-filter"><option value="">All sources</option></select>
+            </div>
+            <div class="filter-field">
+              <label for="type-filter">Type</label>
+              <select id="type-filter"><option value="">All types</option></select>
+            </div>
+            <div class="filter-field">
+              <label for="sort-filter">Sort</label>
+              <select id="sort-filter">
+                <option value="published-desc">Publication date: newest</option>
+                <option value="added-desc">Recently added</option>
+                <option value="added-asc">Date added: oldest</option>
+                <option value="published-asc">Publication date: oldest</option>
+                <option value="title-asc">Title: A to Z</option>
+              </select>
+            </div>
+            <button class="clear-filters" id="clear-filters" type="button">Clear</button>
           </div>
-          <div class="filter-field">
-            <label for="date-basis">Date field</label>
-            <select id="date-basis">
-              <option value="published">Publication date</option>
-              <option value="added">Date added</option>
-            </select>
-          </div>
-          <div class="filter-field">
-            <label for="year-filter">Year</label>
-            <select id="year-filter"><option value="">All years</option></select>
-          </div>
-          <div class="filter-field">
-            <label for="source-filter">Source</label>
-            <select id="source-filter"><option value="">All sources</option></select>
-          </div>
-          <div class="filter-field">
-            <label for="type-filter">Type</label>
-            <select id="type-filter"><option value="">All types</option></select>
-          </div>
-          <div class="filter-field">
-            <label for="sort-filter">Sort</label>
-            <select id="sort-filter">
-              <option value="published-desc">Publication date: newest</option>
-              <option value="added-desc">Recently added</option>
-              <option value="added-asc">Date added: oldest</option>
-              <option value="published-asc">Publication date: oldest</option>
-              <option value="title-asc">Title: A to Z</option>
-            </select>
-          </div>
-          <button class="clear-filters" id="clear-filters" type="button">Clear</button>
-        </div>
+        </details>
         <div class="items" id="items" aria-live="polite"></div>
-        <p class="no-results" id="no-results" hidden>No bibliography entries match these filters.</p>
+        <p class="no-results" id="no-results" hidden>No reading list entries match these filters.</p>
       </section>
     </main>
   </div>
@@ -366,7 +376,7 @@
 
     if (embedMode) {
       document.body.classList.add("embed");
-      heading.textContent = "Bibliography";
+      heading.textContent = "Reading list";
       description.textContent = "Search and filter all entries.";
     }
 
@@ -438,10 +448,7 @@
       const kind = document.createElement("span");
       kind.className = "kind";
       kind.textContent = item.kind;
-      const saved = document.createElement("span");
-      saved.className = "saved-date";
-      saved.textContent = `Saved ${item.saved}`;
-      top.append(kind, saved);
+      top.append(kind);
 
       const title = document.createElement("h3");
       const titleLink = document.createElement("a");

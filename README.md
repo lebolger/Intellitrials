@@ -20,7 +20,7 @@ When hosted as a static GitHub Pages site, the dashboard fetches ClinicalTrials.
 
 ## What I'm Reading dashboard
 
-The [What I'm Reading dashboard](dashboards/what-im-reading.html) combines the supplied Zotero export and bibliography into a de-duplicated list of 66 entries. Search and filter by date, source, and type, or sort by date added and publication date. The list is maintained locally in `dashboards/reading-list-data.js`; it does not sync automatically with Zotero.
+The [What I'm Reading dashboard](dashboards/what-im-reading.html) combines the supplied Zotero export and source materials into a de-duplicated reading list of 66 entries. Search and filter by date, source, and type, or sort by date added and publication date. The list is maintained locally in `dashboards/reading-list-data.js`; it does not sync automatically with Zotero.
 
 Embed the compact version in another page after deployment:
 
@@ -38,8 +38,8 @@ Embed the compact version in another page after deployment:
 ## Repository layout
 
 - `dashboards/` contains the standalone clinical-trial and FDA dashboard pages.
-- `dashboards/what-im-reading.html` displays the searchable, filterable bibliography.
-- `dashboards/reading-list-data.js` contains the combined bibliography data.
+- `dashboards/what-im-reading.html` displays the searchable, filterable reading list.
+- `dashboards/reading-list-data.js` contains the combined reading-list data.
 - `data/` contains the local trials database and its builder.
 - `docs/` contains supporting pages and presentation materials.
 - `index.html` is the project landing page and links to the available pages.
