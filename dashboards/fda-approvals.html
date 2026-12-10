@@ -75,6 +75,9 @@
     color:#fff;
     font-weight:600;
     font-size:.9rem;
+    position:sticky;
+    top:0;
+    z-index:2;
   }
   thead th, tbody td {
     padding:.55rem .6rem;
@@ -95,6 +98,22 @@
   }
   .dt-buttons .dt-button:hover { background:#f3f7fb; }
   td a { word-break:break-all; }
+  tbody tr:nth-child(even):not(.new) td { background:#fafbfd; }
+  tbody tr:hover td { background:#edf8fe; }
+  tbody tr.new:hover td { background:#e7f6ef; }
+  tbody td:first-child {
+    white-space:nowrap;
+    font-variant-numeric:tabular-nums;
+  }
+  th:nth-child(1), td:nth-child(1) { min-width:7rem; }
+  th:nth-child(2), td:nth-child(2) { min-width:8.5rem; }
+  th:nth-child(3), td:nth-child(3) { min-width:10rem; }
+  th:nth-child(4), td:nth-child(4) { min-width:9.5rem; }
+  th:nth-child(5), td:nth-child(5) { min-width:10rem; }
+  th:nth-child(6), td:nth-child(6) { min-width:18rem; }
+  th:nth-child(7), td:nth-child(7) { min-width:10rem; }
+  th:nth-child(8), td:nth-child(8) { min-width:9rem; }
+  th:nth-child(9), td:nth-child(9) { min-width:7rem; }
   tbody tr.new td { background-color:#f0faf5; }
   .dataTables_filter input { margin-left:.4rem; }
 </style>
@@ -103,7 +122,7 @@
 <header>
   <div class="container">
     <h1>FDA Drug Approvals</h1>
-    <div class="updated">Updated through November 7, 2026</div>
+    <div class="updated">Updated through December 4, 2026<br>Scope: original NDA/BLA approvals, new dosage forms/formulations, and efficacy supplements; excludes generic ANDAs and routine labeling/CMC supplements.</div>
   </div>
 </header>
 
@@ -124,6 +143,435 @@
       </thead>
       <tbody>
 
+        <tr class="new">
+          <td>2026-12-04</td>
+          <td>Gazyva</td>
+          <td>GENENTECH</td>
+          <td>BLA #125486 (Supp. 42)</td>
+          <td>obinutuzumab</td>
+          <td>See FDA approval record</td>
+          <td>Efficacy</td>
+          <td>Standard</td>
+          <td><a href="https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&amp;ApplNo=125486" target="_blank" rel="noopener noreferrer">FDA record</a></td>
+        </tr>
+        <tr class="new">
+          <td>2026-12-03</td>
+          <td>Velexbru</td>
+          <td>Deciphera Pharmaceuticals, LLC</td>
+          <td>NDA #219758</td>
+          <td>tirabrutinib</td>
+          <td>Accelerated approval for adults with primary central nervous system lymphoma who have received at least one prior treatment regimen, including high-dose methotrexate</td>
+          <td>Type 1 - New Molecular Entity</td>
+          <td>Standard</td>
+          <td><a href="https://www.fda.gov/news-events/press-announcements/fda-approval-delivers-new-treatment-option-adults-rare-brain-cancer" target="_blank" rel="noopener noreferrer">FDA source</a></td>
+        </tr>
+        <tr class="new">
+          <td>2026-12-03</td>
+          <td>Eydenzelt</td>
+          <td>CELLTRION INC</td>
+          <td>BLA #761377 (Orig. 2)</td>
+          <td>aflibercept-boav</td>
+          <td>See FDA approval letter</td>
+          <td>Type 3 - New Dosage Form</td>
+          <td>Standard</td>
+          <td><a href="https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/761377Orig2s000ltr.pdf" target="_blank" rel="noopener noreferrer">FDA approval letter</a></td>
+        </tr>
+        <tr class="new">
+          <td>2026-12-03</td>
+          <td>Jylei</td>
+          <td>ALVOTECH USA INC</td>
+          <td>BLA #761435</td>
+          <td>aflibercept-cyyn</td>
+          <td>See FDA approval letter</td>
+          <td>See FDA record</td>
+          <td>Standard</td>
+          <td><a href="https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/761435Orig1s000ltr.pdf" target="_blank" rel="noopener noreferrer">FDA approval letter</a></td>
+        </tr>
+        <tr class="new">
+          <td>2026-12-02</td>
+          <td>Ozempic / Rybelsus</td>
+          <td>NOVO</td>
+          <td>NDA #213051 (Supp. 32 and 35)</td>
+          <td>semaglutide</td>
+          <td>See FDA approval letter</td>
+          <td>Efficacy</td>
+          <td>Standard</td>
+          <td><a href="https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/213051Orig1s032,%20213051Orig1s035ltr.pdf" target="_blank" rel="noopener noreferrer">FDA approval letter</a></td>
+        </tr>
+        <tr class="new">
+          <td>2026-11-30</td>
+          <td>Pemetrexed for Injection</td>
+          <td>DR REDDYS LABS INC</td>
+          <td>NDA #208297</td>
+          <td>pemetrexed</td>
+          <td>See FDA approval letter</td>
+          <td>Type 5 - New Formulation or New Manufacturer</td>
+          <td>Standard</td>
+          <td><a href="https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/208297Orig1s000ltr.pdf" target="_blank" rel="noopener noreferrer">FDA approval letter</a></td>
+        </tr>
+        <tr class="new">
+          <td>2026-11-27</td>
+          <td>Gleevec</td>
+          <td>NOVARTIS</td>
+          <td>NDA #021588 (Supp. 68)</td>
+          <td>imatinib mesylate</td>
+          <td>See FDA approval letter</td>
+          <td>Efficacy</td>
+          <td>Standard</td>
+          <td><a href="https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/021588Orig1s068ltr_rev1rev2LNF.pdf" target="_blank" rel="noopener noreferrer">FDA approval letter</a></td>
+        </tr>
+        <tr class="new">
+          <td>2026-11-25</td>
+          <td>Sertraline Hydrochloride</td>
+          <td>ALMATICA</td>
+          <td>NDA #215133 (Supp. 3)</td>
+          <td>sertraline hydrochloride</td>
+          <td>See FDA approval letter</td>
+          <td>Efficacy</td>
+          <td>Standard</td>
+          <td><a href="https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/215133Orig1s003ltr.pdf" target="_blank" rel="noopener noreferrer">FDA approval letter</a></td>
+        </tr>
+        <tr class="new">
+          <td>2026-11-24</td>
+          <td>Ekitna</td>
+          <td>COGENT BIOSCIENCES INC</td>
+          <td>NDA #221283</td>
+          <td>bezuclastinib</td>
+          <td>To treat advanced gastrointestinal stromal tumors, in combination with sunitinib, in adults who have received prior treatment with imatinib</td>
+          <td>Type 1 - New Molecular Entity</td>
+          <td>Priority</td>
+          <td><a href="https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026" target="_blank" rel="noopener noreferrer">FDA source</a></td>
+        </tr>
+        <tr class="new">
+          <td>2026-11-24</td>
+          <td>Bacfensi</td>
+          <td>POLYPID LTD</td>
+          <td>NDA #220740</td>
+          <td>doxycycline hyclate</td>
+          <td>See FDA approval letter</td>
+          <td>Type 3 - New Dosage Form</td>
+          <td>Priority</td>
+          <td><a href="https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/220740Orig1s000ltr.pdf" target="_blank" rel="noopener noreferrer">FDA approval letter</a></td>
+        </tr>
+        <tr class="new">
+          <td>2026-11-23</td>
+          <td>Welgemda</td>
+          <td>ML Bio Solutions Inc. / BridgeBio Pharma, Inc.</td>
+          <td>NDA #220905</td>
+          <td>ribitol</td>
+          <td>To treat limb-girdle muscular dystrophy type 2I/R9 in adults and pediatric patients weighing at least 30 kg</td>
+          <td>Type 1 - New Molecular Entity</td>
+          <td>Priority</td>
+          <td><a href="https://www.fda.gov/news-events/press-announcements/fda-approves-first-treatment-limb-girdle-muscular-dystrophy-type-2ir9" target="_blank" rel="noopener noreferrer">FDA source</a></td>
+        </tr>
+        <tr class="new">
+          <td>2026-11-23</td>
+          <td>Wilserdly</td>
+          <td>Genentech, Inc.</td>
+          <td>NDA #221325</td>
+          <td>giredestrant</td>
+          <td>Used alone after surgery for adults with estrogen receptor-positive, HER2-negative stage I, II, or III breast cancer at intermediate to high risk of recurrence</td>
+          <td>Type 1 - New Molecular Entity</td>
+          <td>Priority</td>
+          <td><a href="https://www.fda.gov/news-events/press-announcements/fda-approves-first-new-hormone-therapy-early-stage-breast-cancer-more-20-years" target="_blank" rel="noopener noreferrer">FDA source</a></td>
+        </tr>
+        <tr class="new">
+          <td>2026-11-23</td>
+          <td>Rinvoq</td>
+          <td>ABBVIE</td>
+          <td>NDA #211675 (Supp. 32 and 37) / #218347 (Supp. 6 and 11)</td>
+          <td>upadacitinib</td>
+          <td>See FDA approval letter</td>
+          <td>Efficacy</td>
+          <td>Standard</td>
+          <td><a href="https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/211675Orig1s032,%20218347Orig1s006,%20211675Orig1s037,%20218347Orig1s011ltr.pdf" target="_blank" rel="noopener noreferrer">FDA approval letter</a></td>
+        </tr>
+        <tr class="new">
+          <td>2026-11-20</td>
+          <td>Sogroya</td>
+          <td>NOVO NORDISK INC</td>
+          <td>BLA #761156 (Supp. 16 and 17)</td>
+          <td>somapacitan-beco</td>
+          <td>See FDA approval letter</td>
+          <td>Efficacy</td>
+          <td>Standard</td>
+          <td><a href="https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/761156Orig1s016,s017ltr.pdf" target="_blank" rel="noopener noreferrer">FDA approval letter</a></td>
+        </tr>
+        <tr class="new">
+          <td>2026-11-18</td>
+          <td>Livsayis</td>
+          <td>REGENERON</td>
+          <td>NDA #221251</td>
+          <td>cemdisiran</td>
+          <td>To treat anti-acetylcholine receptor antibody-positive generalized myasthenia gravis</td>
+          <td>Type 1 - New Molecular Entity</td>
+          <td>Priority</td>
+          <td><a href="https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026" target="_blank" rel="noopener noreferrer">FDA source</a></td>
+        </tr>
+        <tr class="new">
+          <td>2026-11-18</td>
+          <td>Infilbray</td>
+          <td>Genzyme Corporation, a Sanofi company</td>
+          <td>NDA #221144</td>
+          <td>venglustat</td>
+          <td>To treat the neurological symptoms of Type 3 Gaucher disease in adults and pediatric patients weighing at least 15 kg</td>
+          <td>Type 1 - New Molecular Entity</td>
+          <td>Priority</td>
+          <td><a href="https://www.fda.gov/news-events/press-announcements/fda-approves-first-drug-treat-neurological-symptoms-type-3-gaucher-disease" target="_blank" rel="noopener noreferrer">FDA source</a></td>
+        </tr>
+        <tr class="new">
+          <td>2026-11-18</td>
+          <td>Dalbavancin Hydrochloride</td>
+          <td>LUPIN</td>
+          <td>NDA #221313</td>
+          <td>dalbavancin hydrochloride</td>
+          <td>See FDA approval letter</td>
+          <td>Type 3 - New Dosage Form</td>
+          <td>Standard</td>
+          <td><a href="https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/221313Orig1s000ltr.pdf" target="_blank" rel="noopener noreferrer">FDA approval letter</a></td>
+        </tr>
+        <tr class="new">
+          <td>2026-11-18</td>
+          <td>Aususvar</td>
+          <td>AUSON</td>
+          <td>NDA #217062</td>
+          <td>rivaroxaban</td>
+          <td>See FDA approval letter</td>
+          <td>Type 3 - New Dosage Form</td>
+          <td>Standard</td>
+          <td><a href="https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/217062Orig1s000ltr.pdf" target="_blank" rel="noopener noreferrer">FDA approval letter</a></td>
+        </tr>
+        <tr class="new">
+          <td>2026-11-17</td>
+          <td>Nelkarmi</td>
+          <td>NUVALENT</td>
+          <td>NDA #220936</td>
+          <td>neladalkib</td>
+          <td>To treat locally advanced or metastatic anaplastic lymphoma kinase-positive non-small cell lung cancer after certain previous therapies</td>
+          <td>Type 1 - New Molecular Entity</td>
+          <td>Priority</td>
+          <td><a href="https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026" target="_blank" rel="noopener noreferrer">FDA source</a></td>
+        </tr>
+        <tr class="new">
+          <td>2026-11-17</td>
+          <td>Lembaz</td>
+          <td>Mandos, LLC</td>
+          <td>NDA #220996</td>
+          <td>adrabetadex</td>
+          <td>To reduce the risk of death in adult and pediatric patients weighing at least 7 kg with infantile-onset Niemann-Pick disease type C whose neurological symptoms began before age 6</td>
+          <td>Type 1 - New Molecular Entity</td>
+          <td>Priority</td>
+          <td><a href="https://www.fda.gov/news-events/press-announcements/fda-approves-first-drug-shown-help-patients-infantile-onset-niemann-pick-disease-type-c-live-longer" target="_blank" rel="noopener noreferrer">FDA source</a></td>
+        </tr>
+        <tr class="new">
+          <td>2026-11-16</td>
+          <td>Wilserdly</td>
+          <td>Genentech, Inc.</td>
+          <td>NDA #220791</td>
+          <td>giredestrant</td>
+          <td>In combination with everolimus for adults with estrogen receptor-positive, HER2-negative, ESR1-mutated advanced or metastatic breast cancer whose disease recurred or progressed during or after prior endocrine therapy</td>
+          <td>Type 1 - New Molecular Entity</td>
+          <td>Standard</td>
+          <td><a href="https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026" target="_blank" rel="noopener noreferrer">FDA source</a></td>
+        </tr>
+        <tr class="new">
+          <td>2026-11-16</td>
+          <td>Cosentyx</td>
+          <td>NOVARTIS PHARMS CORP</td>
+          <td>BLA #125504 / 761349 (Supp. 101 / 16)</td>
+          <td>secukinumab</td>
+          <td>See FDA approval letter</td>
+          <td>Efficacy</td>
+          <td>Standard</td>
+          <td><a href="https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/125504Orig1s101,%20761349Orig1s016ltr.pdf" target="_blank" rel="noopener noreferrer">FDA approval letter</a></td>
+        </tr>
+        <tr class="new">
+          <td>2026-11-16</td>
+          <td>Apretude</td>
+          <td>VIIV HLTHCARE</td>
+          <td>NDA #215499 (Supp. 10)</td>
+          <td>cabotegravir</td>
+          <td>See FDA approval letter</td>
+          <td>Efficacy</td>
+          <td>Standard</td>
+          <td><a href="https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/215499Orig1s010ltr.pdf" target="_blank" rel="noopener noreferrer">FDA approval letter</a></td>
+        </tr>
+        <tr class="new">
+          <td>2026-11-16</td>
+          <td>Phenylephrine Hydrochloride in 0.9% Sodium Chloride</td>
+          <td>INFORLIFE</td>
+          <td>NDA #215783</td>
+          <td>phenylephrine hydrochloride</td>
+          <td>See FDA approval letter</td>
+          <td>Type 5 - New Formulation or New Manufacturer</td>
+          <td>Standard</td>
+          <td><a href="https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/215783Orig1s000ltr.pdf" target="_blank" rel="noopener noreferrer">FDA approval letter</a></td>
+        </tr>
+        <tr class="new">
+          <td>2026-11-16</td>
+          <td>Cabenuva</td>
+          <td>VIIV HLTHCARE</td>
+          <td>NDA #212888 (Supp. 18)</td>
+          <td>cabotegravir; rilpivirine</td>
+          <td>See FDA approval letter</td>
+          <td>Efficacy</td>
+          <td>Standard</td>
+          <td><a href="https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/212888Orig1s018ltr.pdf" target="_blank" rel="noopener noreferrer">FDA approval letter</a></td>
+        </tr>
+        <tr class="new">
+          <td>2026-11-16</td>
+          <td>Vocabria</td>
+          <td>VIIV HLTHCARE</td>
+          <td>NDA #212887 (Supp. 12)</td>
+          <td>cabotegravir sodium</td>
+          <td>See FDA approval letter</td>
+          <td>Efficacy</td>
+          <td>Standard</td>
+          <td><a href="https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/212887Orig1s012ltr.pdf" target="_blank" rel="noopener noreferrer">FDA approval letter</a></td>
+        </tr>
+        <tr class="new">
+          <td>2026-11-16</td>
+          <td>Retevmo</td>
+          <td>ELI LILLY AND CO</td>
+          <td>NDA #213246 / 218160 (Supp. 18 / 9)</td>
+          <td>selpercatinib</td>
+          <td>See FDA approval letter</td>
+          <td>Efficacy</td>
+          <td>Standard</td>
+          <td><a href="https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/213246Orig1s018,%20218160Orig1s009ltr.pdf" target="_blank" rel="noopener noreferrer">FDA approval letter</a></td>
+        </tr>
+        <tr class="new">
+          <td>2026-11-13</td>
+          <td>Klygefa</td>
+          <td>ALEXION PHARM</td>
+          <td>BLA #761488</td>
+          <td>gefurulimab-gaks</td>
+          <td>To treat anti-acetylcholine receptor antibody-positive generalized myasthenia gravis</td>
+          <td>Type 1 - New Molecular Entity</td>
+          <td>Standard</td>
+          <td><a href="https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026" target="_blank" rel="noopener noreferrer">FDA source</a></td>
+        </tr>
+        <tr class="new">
+          <td>2026-11-13</td>
+          <td>Imfinzi</td>
+          <td>ASTRAZENECA UK LTD</td>
+          <td>BLA #761069 (Supp. 59)</td>
+          <td>durvalumab</td>
+          <td>See FDA approval letter</td>
+          <td>Efficacy</td>
+          <td>Priority</td>
+          <td><a href="https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/761069Orig1s059ltr.pdf" target="_blank" rel="noopener noreferrer">FDA approval letter</a></td>
+        </tr>
+        <tr class="new">
+          <td>2026-11-13</td>
+          <td>Zurzuvae</td>
+          <td>BIOGEN</td>
+          <td>NDA #217369 (Supp. 4)</td>
+          <td>zuranolone</td>
+          <td>See FDA approval letter</td>
+          <td>Efficacy</td>
+          <td>Priority</td>
+          <td><a href="https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/217369Orig1s004ltr.pdf" target="_blank" rel="noopener noreferrer">FDA approval letter</a></td>
+        </tr>
+        <tr class="new">
+          <td>2026-11-13</td>
+          <td>Gazyva</td>
+          <td>GENENTECH</td>
+          <td>BLA #125486 (Supp. 44)</td>
+          <td>obinutuzumab</td>
+          <td>See FDA approval letter</td>
+          <td>Efficacy</td>
+          <td>Priority</td>
+          <td><a href="https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/125486Orig1s044ltr.pdf" target="_blank" rel="noopener noreferrer">FDA approval letter</a></td>
+        </tr>
+        <tr class="new">
+          <td>2026-11-13</td>
+          <td>Myqorzo</td>
+          <td>CYTOKINETICS</td>
+          <td>NDA #219083 (Supp. 2)</td>
+          <td>aficamten</td>
+          <td>See FDA approval letter</td>
+          <td>Efficacy</td>
+          <td>Standard</td>
+          <td><a href="https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/219083Orig1s002ltr.pdf" target="_blank" rel="noopener noreferrer">FDA approval letter</a></td>
+        </tr>
+        <tr class="new">
+          <td>2026-11-13</td>
+          <td>Igalmi</td>
+          <td>TEVA</td>
+          <td>NDA #215390 (Supp. 3)</td>
+          <td>dexmedetomidine hydrochloride</td>
+          <td>See FDA approval letter</td>
+          <td>Efficacy</td>
+          <td>Standard</td>
+          <td><a href="https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/215390Orig1s003ltr.pdf" target="_blank" rel="noopener noreferrer">FDA approval letter</a></td>
+        </tr>
+        <tr class="new">
+          <td>2026-11-12</td>
+          <td>Pebrilzo</td>
+          <td>BIOCON BIOLOGICS INC</td>
+          <td>BLA #761501</td>
+          <td>pertuzumab</td>
+          <td>See FDA approval letter</td>
+          <td>See FDA record</td>
+          <td>Standard</td>
+          <td><a href="https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/761501Orig1s000correctedltr.pdf" target="_blank" rel="noopener noreferrer">FDA approval letter</a></td>
+        </tr>
+        <tr class="new">
+          <td>2026-11-10</td>
+          <td>Mezofy</td>
+          <td>CMG PHARM CO LTD</td>
+          <td>NDA #211448 (Supp. 1)</td>
+          <td>aripiprazole</td>
+          <td>See FDA approval letter</td>
+          <td>Efficacy</td>
+          <td>Standard</td>
+          <td><a href="https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/211448Orig1s001ltr.pdf" target="_blank" rel="noopener noreferrer">FDA approval letter</a></td>
+        </tr>
+        <tr class="new">
+          <td>2026-11-10</td>
+          <td>Pimjetmi</td>
+          <td>EMD SERONO INC</td>
+          <td>NDA #220414</td>
+          <td>pimicotinib hydrochloride</td>
+          <td>To treat adults with symptomatic tenosynovial giant cell tumors in whom surgical resection may cause worsening functional limitation or severe morbidity</td>
+          <td>Type 1 - New Molecular Entity</td>
+          <td>Standard</td>
+          <td><a href="https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/220414Orig1s000ltr.pdf" target="_blank" rel="noopener noreferrer">FDA approval letter</a></td>
+        </tr>
+        <tr class="new">
+          <td>2026-11-09</td>
+          <td>Sunharbo</td>
+          <td>Bayer HealthCare Pharmaceuticals Inc.</td>
+          <td>NDA #221291</td>
+          <td>asundexian</td>
+          <td>In combination with antiplatelet therapy to reduce the risk of stroke in adults following a recent mild-to-moderate non-cardioembolic ischemic stroke or high-risk transient ischemic attack</td>
+          <td>Type 1 - New Molecular Entity</td>
+          <td>Priority</td>
+          <td><a href="https://www.fda.gov/news-events/press-announcements/fda-approves-first-factor-xla-inhibitor-help-prevent-stroke-certain-adults-high-risk" target="_blank" rel="noopener noreferrer">FDA source</a></td>
+        </tr>
+        <tr class="new">
+          <td>2026-11-09</td>
+          <td>Multibic</td>
+          <td>FRESENIUS MEDCL CARE</td>
+          <td>NDA #219457</td>
+          <td>calcium chloride; dextrose; magnesium chloride; potassium chloride; sodium bicarbonate; sodium chloride</td>
+          <td>See FDA approval letter</td>
+          <td>Type 2 - New Active Ingredient</td>
+          <td>Standard</td>
+          <td><a href="https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/219457Orig1s000ltr.pdf" target="_blank" rel="noopener noreferrer">FDA approval letter</a></td>
+        </tr>
+        <tr class="new">
+          <td>2026-11-09</td>
+          <td>Oxderys</td>
+          <td>AVYXA HOLDINGS</td>
+          <td>NDA #221093</td>
+          <td>doxorubicin hydrochloride</td>
+          <td>See FDA approval letter</td>
+          <td>Type 5 - New Formulation or New Manufacturer</td>
+          <td>Standard</td>
+          <td><a href="https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/221093Orig1s000ltr.pdf" target="_blank" rel="noopener noreferrer">FDA approval letter</a></td>
+        </tr>
         <tr class="new">
           <td>2026-11-05</td>
           <td>Rybrevant Faspro</td>
